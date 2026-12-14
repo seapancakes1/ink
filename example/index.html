@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" class="js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ink example</title>
+  <meta name="color-scheme" content="dark">
+  <link rel="stylesheet" href="../ink.css">
+  <style>
+    body { margin: 0; padding: 48px 24px; background: var(--ink-bg); color: var(--ink-text-2); font: 16px / 1.6 system-ui, sans-serif; }
+    main { max-width: 38em; margin: 0 auto; }
+  </style>
+  <script type="module" src="example.js"></script>
+</head>
+<body>
+<!-- Serve the repo's folder over http (ES modules don't load from file://), e.g. `python3 -m http.server`, and open
+     /example/. Query: ?apart starts it taken apart, ?lit=vase lights the vase, ?dash dashes the drum. -->
+<main>
+  <figure class="post-scene" data-scene aria-label="A box, a turned vase and a drum, drawn in lines.">
+    <canvas class="scene-canvas"></canvas>
+    <svg class="scene-leaders" aria-hidden="true"></svg>
+    <div class="scene-labels" aria-hidden="true"></div>
+    <button class="scene-toggle" type="button" aria-pressed="false">explode</button>
+  </figure>
+  <p>A box with its creases, a turned <span class="post-part" data-part="vase">vase</span> and a
+    <span class="post-part" data-part="drum">drum</span> that show only their silhouettes, a red road, and a faint dashed
+    floor. Drag to turn it; point at the underlined words to light their parts.</p>
+  <pre class="status" hidden></pre>
+</main>
+</body>
+</html>

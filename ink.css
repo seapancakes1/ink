@@ -1,0 +1,61 @@
+/* ink.js's figure: the canvas, the labels and their leaders over it, the explode button, and the words in the text
+   that name a part (.post-part), which light it and light up when it's pointed at. Without scripts or WebGL the figure
+   is hidden (ink.js adds is-off) and the words read as plain text.
+
+   Set the colours and font to match your page. --ink-bg should match createStage's background option, since the
+   labels sit on it. */
+:root {
+  --ink-bg: #0c0c0d;
+  --ink-text: #eceae4;
+  --ink-text-2: #b6b4ae;
+  --ink-text-3: #858380;
+  --ink-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+.post-scene {
+  position: relative;
+  max-width: 38em;
+  height: clamp(380px, 64svh, 600px);
+  margin: 0;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+html:not(.js) .post-scene, .post-scene.is-off { display: none; }
+.scene-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; cursor: grab; opacity: 0; transition: opacity 0.8s; }
+.post-scene.is-ready .scene-canvas { opacity: 1; }
+.post-scene.is-dragging .scene-canvas { cursor: grabbing; }
+.scene-leaders, .scene-labels { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.scene-leaders path { fill: none; stroke: var(--ink-text-3); stroke-width: 1; opacity: 0; }
+.scene-leaders path.is-lit { stroke: var(--ink-text); }
+.scene-leaders circle { fill: var(--ink-text-2); opacity: 0; }
+.scene-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0 3px;
+  font: 11px / 16px var(--ink-mono);
+  white-space: nowrap;
+  color: var(--ink-text-2);
+  background: var(--ink-bg);
+  opacity: 0;
+}
+.scene-label.is-lit { color: var(--ink-text); }
+.scene-toggle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  margin: -12px; /* a bigger target for a fingertip, with the text where it was */
+  padding: 12px;
+  border: 0;
+  background: none;
+  font: 13px / 24px var(--ink-mono);
+  color: var(--ink-text-3);
+  cursor: pointer;
+}
+.scene-toggle::before { content: '['; }
+.scene-toggle::after { content: ']'; }
+.scene-toggle:hover, .scene-toggle[aria-pressed="true"] { color: var(--ink-text); }
+.post-part { text-decoration: underline dotted var(--ink-text-3); text-underline-offset: 0.22em; cursor: pointer; transition: color 0.2s; }
+.post-part.is-lit { color: var(--ink-text); text-decoration-color: var(--ink-text); }
+.post-part.is-plain, html:not(.js) .post-part { text-decoration: none; cursor: auto; }
